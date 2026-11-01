@@ -13,16 +13,23 @@ export const RESTAURANT = {
 export const SHOW_STOCK = false;
 
 /**
- * L'application mobile n'est qu'une coque autour de ce site, et elle est faite
- * pour le gérant : carte, ventes, employés — pas la caisse, qui n'a rien à
- * faire sur un téléphone pendant le service.
+ * L'application mobile est faite pour le gérant : carte, ventes, employés —
+ * pas la caisse, qui n'a rien à faire sur un téléphone pendant le service.
  *
- * Elle se signale par son user agent plutôt que par l'adresse : un paramètre
- * dans l'URL se perdrait au premier rechargement de la coque, et la caisse
- * réapparaîtrait sans qu'on comprenne pourquoi.
+ * Elle s'annonce de deux façons, selon la manière dont elle a été installée.
+ *
+ * L'application Android passe par son user agent, et non par l'adresse : la
+ * coque recharge la page à l'occasion, et un paramètre d'URL se perdrait au
+ * passage — la caisse réapparaîtrait sans qu'on comprenne pourquoi.
+ *
+ * Sur iPhone il n'y a pas de coque : on ajoute le site à l'écran d'accueil, et
+ * iOS relance exactement l'adresse enregistrée à ce moment-là. Le paramètre y
+ * est donc stable, là où il ne l'était pas dans la coque. Le routeur ne touche
+ * qu'au fragment, jamais à la requête, donc il survit aussi à la navigation.
  *
  * C'est un choix d'affichage, pas une barrière : le jeton du gérant ouvre
  * toutes les routes de l'API, ici comme ailleurs.
  */
 export const IS_ADMIN_APP =
-  typeof navigator !== 'undefined' && / VillanoAdmin\b/.test(navigator.userAgent);
+  (typeof navigator !== 'undefined' && / VillanoAdmin\b/.test(navigator.userAgent)) ||
+  (typeof location !== 'undefined' && /[?&]gerant=1(&|$)/.test(location.search));
