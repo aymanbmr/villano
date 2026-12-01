@@ -10,6 +10,7 @@ import { Employee, employeeName } from '../employees/employee.entity.js';
 import { Product } from '../products/product.entity.js';
 import { WorkDay } from '../work-days/work-day.entity.js';
 import { Order, OrderItem, OrderStatus } from './order.entity.js';
+import { SuppliesService } from '../supplies/supplies.service.js';
 import {
   AddItemsDto,
   CreateOrderDto,
@@ -37,6 +38,7 @@ export class OrdersService {
     @InjectRepository(Order)
     private readonly orders: Repository<Order>,
     private readonly dataSource: DataSource,
+    private readonly supplies: SuppliesService,
     config: ConfigService,
   ) {
     // Stock tracking can be turned off while the café does not keep counts:
@@ -96,6 +98,9 @@ export class OrdersService {
       const waiter = await this.resolveWaiter(manager, dto.waiterId);
       if (!waiter) throw new BadRequestException(WAITER_REQUIRED);
       const items = await this.reserveItems(manager, dto.items, [], offline);
+      // Les articles suivis baissent dans la même transaction que la vente :
+      // si l'enregistrement échoue, le stock n'a pas bougé non plus.
+      await this.supplies.applyToStock(manager, dto.items, -1);
       const order = manager.getRepository(Order).create({
         ticketNumber: await this.nextTicketNumber(
           manager.getRepository(Order),
@@ -132,6 +137,8 @@ export class OrdersService {
       const order = await this.loadForUpdate(manager, id);
       this.assertNotCancelled(order);
       order.items = await this.reserveItems(manager, dto.items, order.items);
+      // Seules les lignes ajoutées consomment : les précédentes l'ont déjà fait
+      await this.supplies.applyToStock(manager, dto.items, -1);
       this.recomputeTotals(order);
       this.settleToTotal(order);
       return manager.getRepository(Order).save(order);
@@ -159,6 +166,8 @@ export class OrdersService {
       if (order.status === 'cancelled') return order;
 
       await this.restoreStock(manager, order);
+      // La commande n'a finalement rien consommé : les bouteilles reviennent
+      await this.supplies.applyToStock(manager, order.items, 1);
       order.status = 'cancelled';
       return manager.getRepository(Order).save(order);
     });

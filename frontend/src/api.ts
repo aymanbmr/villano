@@ -678,3 +678,51 @@ export const printingApi = {
   print: (kind: TicketKind, orderId: number) =>
     request<PrintResult>(`/printing/${kind}/${orderId}`, { method: 'POST' }),
 };
+
+// ---------- Stock : articles suivis (bouteilles d'eau, sodas…) ----------
+
+/** Ce qui fait baisser un article, et de combien par unité vendue. */
+export interface SupplyRule {
+  id: number;
+  supplyId: number;
+  categoryId: number | null;
+  productId: number | null;
+  perUnit: number;
+}
+
+export interface Supply {
+  id: number;
+  name: string;
+  unit: string;
+  quantity: number;
+  /** En dessous, l'article passe en alerte. 0 = pas d'alerte. */
+  threshold: number;
+  isActive: boolean;
+  rules: SupplyRule[];
+}
+
+export interface SupplyPayload {
+  name: string;
+  unit?: string;
+  quantity?: number;
+  threshold?: number;
+  isActive?: boolean;
+}
+
+/** Un article est en alerte dès qu'il passe sous son seuil, négatif compris. */
+export const supplyIsLow = (s: Supply) => s.threshold > 0 && s.quantity <= s.threshold;
+
+export const suppliesApi = {
+  list: () => request<Supply[]>('/supplies'),
+  create: (payload: SupplyPayload) => request<Supply>('/supplies', json('POST', payload)),
+  update: (id: number, payload: Partial<SupplyPayload>) =>
+    request<Supply>(`/supplies/${id}`, json('PATCH', payload)),
+  remove: (id: number) => request<{ deleted: boolean }>(`/supplies/${id}`, { method: 'DELETE' }),
+  // L'écart, pas le total : deux inventaires simultanés ne s'effacent pas
+  adjust: (id: number, delta: number) =>
+    request<Supply>(`/supplies/${id}/adjust`, json('PATCH', { delta })),
+  addRule: (id: number, rule: { categoryId?: number; productId?: number; perUnit: number }) =>
+    request<Supply>(`/supplies/${id}/rules`, json('POST', rule)),
+  removeRule: (id: number, ruleId: number) =>
+    request<Supply>(`/supplies/${id}/rules/${ruleId}`, { method: 'DELETE' }),
+};

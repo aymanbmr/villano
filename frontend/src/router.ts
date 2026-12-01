@@ -7,6 +7,7 @@ export type Route =
   | 'admin/dashboard'
   | 'admin/ventes'
   | 'admin/menu'
+  | 'admin/stock'
   | 'admin/employes'
   | 'admin/imprimantes';
 
@@ -21,6 +22,7 @@ function parse(hash: string): Route {
   if (path === 'admin/menu') return 'admin/menu';
   if (path === 'admin/employes') return 'admin/employes';
   if (path === 'admin/imprimantes') return 'admin/imprimantes';
+  if (path === 'admin/stock') return 'admin/stock';
   return DEFAULT_ROUTE;
 }
 

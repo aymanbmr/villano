@@ -60,6 +60,8 @@ export default function App() {
           ? 'ventes'
           : route === 'admin/imprimantes'
             ? 'imprimantes'
+            : route === 'admin/stock'
+              ? 'stock'
             : 'dashboard';
   return <AdminPage section={section} />;
 }

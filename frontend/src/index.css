@@ -3751,3 +3751,122 @@ table.breakdown tfoot td {
   display: flex;
   gap: 8px;
 }
+
+/* ==========================================================================
+   Stock : articles suivis et règles de consommation
+   ========================================================================== */
+
+.stock-add {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stock-add .input:first-child {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* Quantités et unités : des champs courts, pour qu'on lise la ligne d'un coup
+   plutôt que de la parcourir. */
+.stock-small {
+  width: 90px;
+  flex: none;
+}
+
+.stock-list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.stock-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 10px 12px;
+}
+
+/* L'alerte se lit sur le bord gauche : visible en balayant la liste, sans
+   colorer toute la ligne. */
+.stock-item.is-low {
+  border-left: 3px solid var(--warn, #b45309);
+}
+
+.stock-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stock-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 180px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.stock-qty {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 110px;
+  text-align: right;
+}
+
+/* Un compteur négatif veut dire qu'on a vendu plus que ce qu'on croyait
+   avoir : il doit sauter aux yeux, c'est une correction à faire. */
+.stock-qty.is-negative {
+  color: var(--danger, #b91c1c);
+}
+
+.stock-rules {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.stock-rules ul {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.stock-rules li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stock-rule-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stock-rule-add select {
+  flex: 1;
+  min-width: 200px;
+}
+
+@media (max-width: 640px) {
+  .stock-qty {
+    min-width: 0;
+    text-align: left;
+  }
+}

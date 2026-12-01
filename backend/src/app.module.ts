@@ -12,6 +12,7 @@ import { StatsModule } from './stats/stats.module.js';
 import { PrintingModule } from './printing/printing.module.js';
 import { HealthController } from './health/health.controller.js';
 import { WorkDaysModule } from './work-days/work-days.module.js';
+import { SuppliesModule } from './supplies/supplies.module.js';
 import { existsSync } from 'node:fs';
 import { FRONTEND_DIST, UPLOADS_DIR } from './config.js';
 import { typeOrmOptions } from './database.js';
@@ -44,6 +45,7 @@ import { typeOrmOptions } from './database.js';
     AuthModule,
     StatsModule,
     PrintingModule,
+    SuppliesModule,
     WorkDaysModule,
     SeedModule,
   ],
