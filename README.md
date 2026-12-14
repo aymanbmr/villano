@@ -1,3 +1,27 @@
+# Villano — Café & restaurant management system ☕
+
+**A complete point-of-sale and management system built for a real café/restaurant.** It covers order taking, the cash register day, menu, stock and staff, with ticket printing to the counter and kitchen printers.
+
+![NestJS](https://img.shields.io/badge/NestJS-12-E0234E) ![React](https://img.shields.io/badge/React-19-61DAFB) ![TypeORM](https://img.shields.io/badge/TypeORM-SQLite%20%7C%20PostgreSQL-FE0803) ![Expo](https://img.shields.io/badge/Expo-iOS%20%7C%20Android-000020) ![Docker](https://img.shields.io/badge/Docker-ready-2496ED)
+
+### Highlights
+
+- **Point of sale:** touch-friendly order taking, cash register day (opening and closing), PIN login for staff, password login for the manager/admin
+- **Menu & stock:** categories, products with images, tracking of consumable stock
+- **Ticket printing** on network printers (counter + kitchen), through a local print relay when the server is hosted remotely
+- **Offline mode:** a service worker caches the app and orders are queued locally, so the register keeps working during network cuts
+- **Runs everywhere:** web app, Windows desktop launcher for the cash-register PC, native **iOS/Android** app (Expo, EAS Build), phones and tablets
+- **Flexible deployment:** SQLite on the café PC or PostgreSQL on a server, Docker image, or VPS scripts (Caddy, systemd service, backups, updates), with latency work for a remote server
+- 90+ commits of continuous development driven by real user feedback
+
+**Stack:** NestJS 12 · TypeORM · SQLite / PostgreSQL · React 19 + Vite + TypeScript · Expo · Docker · Caddy
+
+> Freelance project for a café in Morocco. The detailed documentation below is in French.
+
+**Author:** Ayman Bouamar · [LinkedIn](https://www.linkedin.com/in/ayman-bouamar-29309820b) · [Portfolio](https://aymanbmr.github.io/)
+
+---
+
 # Villano — Café & Restaurant
 
 Application de gestion pour café/restaurant : caisse, menu, stock (et plus tard : employés).
